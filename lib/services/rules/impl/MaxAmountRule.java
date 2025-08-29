@@ -1,10 +1,10 @@
-package lib.rules.impl;
+package lib.services.rules.impl;
 
 import java.util.Optional;
 
 import lib.models.Expense;
-import lib.rules.ExpenseRule;
-import lib.rules.Violation;
+import lib.services.rules.ExpenseRule;
+import lib.services.rules.Violation;
 
 public class MaxAmountRule implements ExpenseRule {
 
@@ -17,7 +17,7 @@ public class MaxAmountRule implements ExpenseRule {
     @Override
     public Optional<Violation> check(Expense e) {
         if (e.getAmountUsd() > maxAmount) {
-            return Optional.of(Violation.of("Expense amount is greater than the max amount"));
+            return Optional.of(Violation.of("Expense amount is greater than the max amount" + " id:" + e.getExpenseId() ));
         }
 
         return Optional.empty();
